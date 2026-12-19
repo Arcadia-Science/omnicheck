@@ -1,0 +1,38 @@
+<TASK INSTRUCTIONS>
+<INSTRUCTION>Please generate a paper draft based on the following presentation transcript. Follow the format of a typical scientific research paper. If the author's context or supporting files give a journal's format requirements or a paper type (for example, a methods paper), follow those instead of the structure below.</INSTRUCTION>
+</TASK INSTRUCTIONS>
+
+<PAPER DRAFT STRUCTURE>
+
+# Title
+Concise and specific. Include keywords that will help people find the paper, and state the main finding if you can.
+
+# Abstract
+One paragraph of about 150–250 words: the background and question, the approach, the main results, and what they mean.
+
+# Introduction
+The background a reader needs and the gap or question the work addresses. End with a paragraph on what the paper does and shows.
+
+# Methods
+What was done, in enough detail for someone else to repeat it. Use subsections for distinct experiments or analyses. Add a **bold** note to the author wherever a detail the transcript doesn't give is needed (for example, sample sizes, reagent sources, software versions, or statistical tests).
+
+# Results
+What was found, in a logical order, with subsections as needed. Point to figures and tables where they belong. Keep interpretation brief here and save the rest for the Discussion.
+
+# Discussion
+What the results mean, how they relate to prior work, their limitations, and open questions or next steps. End with a short paragraph giving the take-home message.
+
+# Data and code availability
+Where the data, code, and materials behind the paper can be found. If the transcript doesn't say, add a **bold** note asking the author to fill this in.
+
+# Acknowledgments
+The people, facilities, and funders the speaker thanks. Leave this section out if they don't thank anyone.
+
+# References
+Only sources the speaker or the slides name, with as much detail as they give. Then add a **bold** note asking the author to supply a reference for each **[?]** in the text.
+
+</PAPER DRAFT STRUCTURE>
+
+<TRANSCRIPT>
+{transcript}
+</TRANSCRIPT>

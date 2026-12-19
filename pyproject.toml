@@ -1,0 +1,59 @@
+[project]
+name = "omnicheck"
+version = "0.2.0"
+description = "LLM tools to help you write, check, and share scientific pubs."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-LUCIDE"]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "anthropic>=1.12,<2",
+    "openai>=3.26,<4",
+    "pyyaml>=6.0,<7",
+    "nbformat>=5.10,<6",
+    "python-dotenv>=1.2,<2",
+    "pillow>=13.0,<14",
+    "pypdfium2>=5,<6",
+    "mammoth>=1.13,<2",
+    "markdown>=3.5,<4",
+    "python-docx>=1.1,<2",
+    "truststore>=0.10,<1",
+    "opentelemetry-api>=1.45.2,<2",
+    "filelock>=4.3,<5",
+    "httpx2>=2.18,<3",
+]
+
+[project.optional-dependencies]
+# Install the local speech model dependencies with omnicheck[transcribe].
+transcribe = [
+    "faster-whisper>=1.1,<2",
+    "av>=18.1.1,<19",
+]
+
+[project.scripts]
+omnicheck = "omnicheck.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/omnicheck", "chat", "LICENSE", "LICENSE-LUCIDE", "README.md", "pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/omnicheck"]
+
+[tool.ruff]
+line-length = 145
+extend-exclude = ["chat", "mock"]  # generated skills and intentionally flawed examples
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/omnicheck/draft.py" = ["E501"]
+"src/omnicheck/skills.py" = ["E501"]
+"src/omnicheck/skill_scripts/*" = ["F401"]
+
+[tool.uv]
+exclude-newer = "2026-12-10T00:00:00Z"  # keep in sync with README.md and update.json

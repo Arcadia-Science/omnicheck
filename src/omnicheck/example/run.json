@@ -1,0 +1,289 @@
+{
+  "status": "done",
+  "error": null,
+  "paper": "FCTR fictitious paper.docx",
+  "title": "A fictitious transcription factor, FCTR, regulates osmotic stress tolerance in *Chlamydomonas reinhardtii*",
+  "links": [],
+  "files": [
+    "glycerol_assay_protocols_io.json",
+    "fctr-analysis.zip"
+  ],
+  "reviews": [
+    {
+      "reviewer": "science",
+      "label": "Rigor",
+      "document": "A fictitious transcription factor, FCTR, regulates osmotic stress tolerance in *Chlamydomonas reinhardtii*",
+      "link": null,
+      "state": "finished",
+      "ok": true,
+      "error": null,
+      "incomplete": null,
+      "counts": {
+        "failCount": 2,
+        "warningCount": 10,
+        "passCount": 7
+      },
+      "summary": "❌ 2 · ⚠️ 10 · ✅ 7\n\nChIP supports association at three promoters, not direct activation of all 35 genes. The reported WT IC₅₀ is outside its own confidence interval, the stated estimates do not yield the claimed 55% ratio, and the dose–response analysis needs to account for shared starter cultures.",
+      "model": "gpt-6.2-sol",
+      "prompt_hash": "d998615a18c0af",
+      "file": "reviews/science.md",
+      "usage": {
+        "input_tokens": 34177,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 17690,
+        "output_tokens": 7829,
+        "web_searches": 5,
+        "requests": 1,
+        "cost": 0.198413
+      }
+    },
+    {
+      "reviewer": "reproducibility",
+      "label": "Materials and methods",
+      "document": "A fictitious transcription factor, FCTR, regulates osmotic stress tolerance in *Chlamydomonas reinhardtii*",
+      "link": null,
+      "state": "finished",
+      "ok": true,
+      "error": null,
+      "incomplete": null,
+      "counts": {
+        "failCount": 4,
+        "warningCount": 2,
+        "passCount": 4
+      },
+      "summary": "❌ 4 · ⚠️ 2 · ✅ 4\n\nKey materials and laboratory procedures are underspecified, and the localization result lacks a method and replicate counts. The reference inputs and sequence-processing settings are not fully specified, and the reported wild-type IC50 conflicts with its confidence interval and the reported mutant-to-WT ratios.",
+      "model": "gpt-6.2-sol",
+      "prompt_hash": "95ba2056938a30",
+      "file": "reviews/reproducibility.md",
+      "usage": {
+        "input_tokens": 30599,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 17690,
+        "output_tokens": 5636,
+        "web_searches": 4,
+        "requests": 1,
+        "cost": 0.15932700000000002
+      }
+    },
+    {
+      "reviewer": "protocol",
+      "label": "Protocol",
+      "document": "Measuring intracellular glycerol in Chlamydomonas reinhardtii after hyperosmotic stress (fictitious)",
+      "link": "glycerol_assay_protocols_io.json",
+      "state": "finished",
+      "ok": true,
+      "error": null,
+      "incomplete": null,
+      "counts": {
+        "failCount": 6,
+        "warningCount": 8,
+        "passCount": 9
+      },
+      "summary": "❌ 6 · ⚠️ 8 · ✅ 9\n\nThe strains and assay reagent are unidentified, and the sampling instructions do not resolve the 0 h collection, replicate layout, or allowable delay before extraction. Coulter counting settings and the sorbitol dosing, calibration, and per-cell normalization calculations also need to be specified.",
+      "model": "gpt-6.2-sol",
+      "prompt_hash": "a7671c0970ff73",
+      "file": "reviews/protocol-measuring-intracellular-glycerol-in-chla.md",
+      "usage": {
+        "input_tokens": 19444,
+        "cache_write_tokens": 759,
+        "cache_read_tokens": 4435,
+        "output_tokens": 5146,
+        "web_searches": 2,
+        "requests": 1,
+        "cost": 0.112689
+      }
+    },
+    {
+      "reviewer": "code",
+      "label": "Code",
+      "document": "fctr-analysis (uploaded)",
+      "link": "fctr-analysis.zip",
+      "state": "finished",
+      "ok": true,
+      "error": null,
+      "incomplete": null,
+      "counts": {
+        "failCount": 1,
+        "warningCount": 4,
+        "passCount": 0
+      },
+      "summary": "❌ 1 · ⚠️ 4 open\n\nThe documented Linux workflow appears runnable with Python 3.13.18 and the four pinned packages, all of which are available on PyPI.",
+      "model": "gpt-6.2-sol",
+      "prompt_hash": "b391454fd01514",
+      "file": "reviews/code-fctr-analysis-uploaded.md",
+      "usage": {
+        "input_tokens": 39701,
+        "cache_write_tokens": 44937,
+        "cache_read_tokens": 8870,
+        "output_tokens": 4592,
+        "web_searches": 7,
+        "requests": 2,
+        "cost": 0.3085515
+      }
+    },
+    {
+      "reviewer": "style",
+      "label": "Style",
+      "document": "A fictitious transcription factor, FCTR, regulates osmotic stress tolerance in *Chlamydomonas reinhardtii*",
+      "link": null,
+      "state": "finished",
+      "ok": true,
+      "error": null,
+      "incomplete": null,
+      "counts": {
+        "errorCount": 3,
+        "editCount": 50
+      },
+      "summary": "❌ 3 meaning-changing · 50 edits. The WT IC₅₀ should be 280.6 mM, Fig. 4A does not show immunofluorescence, and light gray points in Fig. 1A fail at least one threshold. Most edits concern definitions, captions, and statistical notation.",
+      "model": "gpt-6.2-sol",
+      "prompt_hash": "168b3a28044a52",
+      "file": "reviews/style.md",
+      "usage": {
+        "input_tokens": 23042,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 17690,
+        "output_tokens": 15690,
+        "web_searches": 3,
+        "requests": 1,
+        "cost": 0.23475300000000002
+      }
+    }
+  ],
+  "not_run": [
+    "zenodo: not run (no dataset added)"
+  ],
+  "consolidator": {
+    "model": "gpt-6.2-sol",
+    "prompt_hash": "144768938905d4",
+    "error": null,
+    "incomplete": null,
+    "usage": {
+      "input_tokens": 2588,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 22364,
+      "output_tokens": 5072,
+      "web_searches": 0,
+      "requests": 1,
+      "cost": 0.0581324
+    },
+    "summary": "❌ 14 · ⚠️ 24 · Inconsistencies: 5\n\nThe manuscript specifies a 70 °C glycerol extraction, but the companion protocol specifies 60 °C for the same assay."
+  },
+  "requests": [
+    {
+      "step": "Code check (fctr-analysis), review pass",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 27915,
+      "cache_write_tokens": 22054,
+      "cache_read_tokens": 4435,
+      "output_tokens": 3050,
+      "web_searches": 5,
+      "requests": 1,
+      "cost": 0.19190849999999998
+    },
+    {
+      "step": "Code check (fctr-analysis), triage pass",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 11786,
+      "cache_write_tokens": 22883,
+      "cache_read_tokens": 4435,
+      "output_tokens": 1542,
+      "web_searches": 2,
+      "requests": 1,
+      "cost": 0.11664300000000001
+    },
+    {
+      "step": "Materials and methods",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 30599,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 17690,
+      "output_tokens": 5636,
+      "web_searches": 4,
+      "requests": 1,
+      "cost": 0.15932700000000002
+    },
+    {
+      "step": "Rigor",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 34177,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 17690,
+      "output_tokens": 7829,
+      "web_searches": 5,
+      "requests": 1,
+      "cost": 0.198413
+    },
+    {
+      "step": "Protocol: Measuring intracellular glycerol in Chlamydomonas reinhardtii after hyperosmotic stress (fictitious)",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 19444,
+      "cache_write_tokens": 759,
+      "cache_read_tokens": 4435,
+      "output_tokens": 5146,
+      "web_searches": 2,
+      "requests": 1,
+      "cost": 0.112689
+    },
+    {
+      "step": "Style",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 23042,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 17690,
+      "output_tokens": 15690,
+      "web_searches": 3,
+      "requests": 1,
+      "cost": 0.23475300000000002
+    },
+    {
+      "step": "Inconsistency check",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 2588,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 22364,
+      "output_tokens": 5072,
+      "web_searches": 0,
+      "requests": 1,
+      "cost": 0.0581324
+    }
+  ],
+  "total": {
+    "input_tokens": 149551,
+    "cache_write_tokens": 45696,
+    "cache_read_tokens": 88739,
+    "output_tokens": 43965,
+    "web_searches": 21,
+    "requests": 7,
+    "cost": 1.0718659000000001
+  },
+  "limits": {
+    "max_cost_usd": 20.0,
+    "max_model_calls": 20,
+    "max_links_per_type": 5,
+    "max_input_chars": 1500000,
+    "max_images": 40,
+    "max_image_bytes_total": 20000000,
+    "request_timeout_s": 900,
+    "retries": 1,
+    "max_continuations": 2,
+    "parallel": 3
+  },
+  "prices": {
+    "gpt-6.2-sol": {
+      "provider": "openai",
+      "input": 2.0,
+      "cache_write": 2.5,
+      "cached_input": 0.1,
+      "output": 10.0,
+      "web_search": 0.01,
+      "long_context": {
+        "above_tokens": 272000,
+        "input": 4.0,
+        "cache_write": 5.0,
+        "cached_input": 0.2,
+        "output": 15.0
+      }
+    }
+  },
+  "custom_prompts": []
+}

@@ -1,0 +1,158 @@
+# Extensions match case-insensitively.
+
+include_extensions:
+  - .py
+  - .pyx
+  - .ipynb
+  - .r
+  - .rmd
+  # Quarto
+  - .qmd
+  - .jl
+  - .m          # MATLAB / Octave
+  - .do         # Stata
+  - .ijm        # ImageJ / Fiji macros
+  - .groovy     # Fiji scripts
+  - .js
+  - .mjs
+  - .cjs
+  - .jsx
+  - .ts
+  - .tsx
+  - .c
+  - .h
+  - .cc
+  - .cpp
+  - .cxx
+  - .hpp
+  - .rs
+  - .java
+  - .go
+  - .nf         # Nextflow
+  - .smk        # Snakemake rule files
+  - .wdl        # Workflow Description Language
+  - .cwl        # Common Workflow Language
+  # Environment / dependency files
+  - .yml
+  - .yaml
+  - .toml
+  - .cfg
+  - .ini
+  - .lock
+  - .json
+  - .sh
+  - .bash
+  - .zsh
+  - .md
+  - .rst
+  - .dockerfile
+  - .config
+
+# Include matching filenames regardless of extension. Globs are allowed.
+include_filenames:
+  - Makefile
+  - Dockerfile
+  - Snakefile
+  - Nextflow
+  - requirements*.txt
+  - MANIFEST.in
+  - DESCRIPTION
+  - NAMESPACE
+  - Pipfile
+  - .gitmodules
+  - .Rprofile
+  - .env.example
+  - .env.template
+  - README.txt
+  - README
+  - CITATION.cff
+  - .python-version
+  - .tool-versions
+  - .node-version
+  - .nvmrc
+  - CMakeLists.txt
+  - pom.xml
+  - build.gradle
+  - go.mod
+
+# Skip generated lock files.
+exclude_filenames:
+  - package-lock.json
+  - yarn.lock
+  - pnpm-lock.yaml
+
+# Skip minified bundles.
+exclude_suffixes:
+  - .min.js
+
+# Collapse these directories in the tree and skip their contents.
+exclude_dirs:
+  - .git
+  - __pycache__
+  - .ipynb_checkpoints
+  - node_modules
+  - .snakemake
+  - .nextflow
+  # Quarto caches, rendered files, and extensions
+  - _freeze
+  - _site
+  - .quarto
+  - _extensions
+  - venv
+  - .venv
+  - env
+  - .env
+  - .Rproj.user
+  - .mypy_cache
+  - .pytest_cache
+  - .tox
+  - .cache
+  - .ruff_cache
+  - htmlcov
+  - build
+  - dist
+  - .eggs
+  - vendor
+  - target      # Rust / Java build output
+
+exclude_path_prefixes:
+  - renv/library/
+  - data/
+  - raw_data/
+  - raw/
+  - processed_data/
+  - output/
+  - outputs/
+  - results/
+  - figures/
+  - plots/
+  - images/
+  - logs/
+  - checkpoints/
+  - tmp/
+  - temp/
+  - work/
+
+# Keep source files alongside generated figures and results in these top-level directories.
+keep_source_in:
+  - figures/
+  - plots/
+  - results/
+  - output/
+  - outputs/
+
+# Optional column headers for excluded tables
+
+include_data_headers: false  # enable only for nonsensitive headers
+
+data_header_extensions:
+  - .csv
+  - .tsv
+
+max_data_headers: 30
+max_data_header_chars: 400
+
+max_file_size_kb: 500
+
+# Report omissions in the <note> block.
+max_total_chars: 1200000

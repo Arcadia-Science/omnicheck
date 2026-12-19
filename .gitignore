@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.ruff_cache/
+dist/
+.idea/
+.DS_Store
+mock/data/
+mock/output/
+pub/

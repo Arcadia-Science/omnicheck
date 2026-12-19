@@ -1,0 +1,91 @@
+# Protocol: Measuring intracellular glycerol in Chlamydomonas reinhardtii after hyperosmotic stress (fictitious)
+
+## Authors
+
+- Mara Lindqvist (Halvorsen Institute for Algal Research (fictitious))
+
+## Abstract
+
+**FICTITIOUS PROTOCOL p**repared to test automated feedback tooling. Not a real method record.
+
+Quantifies intracellular glycerol per cell in *Chlamydomonas reinhardtii* at 0, 1 and 4 h after transfer to 200 mM sorbitol. Used for Fig. 3B of the companion fictitious manuscript on FctR.
+
+## Guidelines
+
+Process all strains and time points in parallel. Use four biological replicates per strain and time point.
+
+## Before start
+
+Pre-warm a heat block to 60 °C. Prepare fresh 80% ethanol.
+
+## Materials
+
+D-Sorbitol (2 M stock in TAP)
+
+Ethanol, 80% (v/v), freshly prepared
+
+Glycerol kinase–coupled colorimetric assay reagent
+
+Glycerol standard, 1 mM in water
+
+## Safety warnings
+
+Ethanol is flammable. Keep it away from open flames during the 60 °C extraction.
+
+## Steps
+
+### Stress treatment
+
+**Step 1**
+
+Grow *Chlamydomonas reinhardtii* cultures in TAP at 25 °C under continuous light (100 µmol photons m⁻² s⁻¹) to mid-log phase (about 2 × 10⁶ cells mL⁻¹).
+
+**Step 2**
+
+Add sorbitol from a 2 M stock in TAP to a final concentration of 200 mM. Start the timer at addition.
+
+### Harvest
+
+**Step 3**
+
+At 0, 1 and 4 h after sorbitol addition, remove 10 mL of culture. Keep 0.5 mL aside for cell counting.
+
+**Step 4**
+
+Count cells in the 0.5 mL aliquot with a Coulter counter and record cells mL⁻¹.
+
+**Step 5**
+
+Pellet the remaining 9.5 mL at 3,000 × g for 2 min at room temperature. Discard the supernatant completely.
+
+### Extraction
+
+**Step 6**
+
+Resuspend the pellet in 500 µL of 80% (v/v) ethanol.
+
+**Step 7**
+
+Incubate at 60 °C for 15 min, vortexing every 5 min.
+
+**Step 8**
+
+Centrifuge at 16,000 × g for 5 min and transfer the supernatant to a new tube. Dry it in a vacuum concentrator and redissolve in 100 µL water.
+
+### Glycerol assay
+
+**Step 9**
+
+Prepare a glycerol standard curve from 0 to 1 mM in water.
+
+**Step 10**
+
+Mix 10 µL of each sample or standard with 90 µL of glycerol kinase–coupled assay reagent in a 96-well plate. Incubate 20 min at room temperature, protected from light.
+
+**Step 11**
+
+Read absorbance at 540 nm. Calculate glycerol from the standard curve and divide by the number of cells harvested to express it as fmol per cell.
+
+## Citation
+
+Lindqvist M, Ferreira-Oduya T, Raman P, Whitcombe JK. A fictitious transcription factor, FctR, regulates osmotic stress tolerance in *Chlamydomonas reinhardtii* (fictitious manuscript).

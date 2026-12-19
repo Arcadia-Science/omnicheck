@@ -1,0 +1,210 @@
+# Budget and request limits
+limits:
+  # Stop when estimated spending plus reservations would exceed this threshold. Actual charges can be higher.
+  max_cost_usd: 20.0
+  # Excludes rate-limit rejections, paused turns, and refusal fallbacks.
+  max_model_calls: 20
+  # Applied separately to protocols, datasets, and repositories.
+  max_links_per_type: 5
+  # Reject oversized requests before sending.
+  max_input_chars: 1500000
+  # Per-document figure count and total encoded bytes.
+  max_images: 40
+  max_image_bytes_total: 20000000
+  request_timeout_s: 900
+  # Retry only rate-limit rejections. Other failures may incur charges.
+  retries: 1
+  # Maximum resumes per Anthropic pause_turn sequence.
+  max_continuations: 2
+  parallel: 3
+
+# USD per million tokens or per web search. Prices checked 2026-12-10.
+# Long-context rates apply above the input token threshold.
+# User overrides live in custom-prices.yml.
+prices:
+  gpt-6.2-sol:
+    {provider: openai, input: 2.00, cache_write: 2.50, cached_input: 0.10, output: 10.00, web_search: 0.01,
+     long_context: {above_tokens: 272000, input: 4.00, cache_write: 5.00, cached_input: 0.20, output: 15.00}}
+  gpt-6.2-astra:
+    {provider: openai, input: 8.00, cache_write: 10.00, cached_input: 0.40, output: 40.00, web_search: 0.01,
+     long_context: {above_tokens: 272000, input: 16.00, cache_write: 20.00, cached_input: 0.80, output: 60.00}}
+  gpt-6.1-sol:
+    {provider: openai, input: 2.00, cache_write: 2.50, cached_input: 0.10, output: 10.00, web_search: 0.01,
+     long_context: {above_tokens: 272000, input: 4.00, cache_write: 5.00, cached_input: 0.20, output: 15.00}}
+  gpt-6-sol:
+    {provider: openai, input: 2.00, cache_write: 2.50, cached_input: 0.20, output: 10.00, web_search: 0.01,
+     long_context: {above_tokens: 272000, input: 4.00, cache_write: 5.00, cached_input: 0.40, output: 15.00}}
+  gpt-6-astra:
+    {provider: openai, input: 10.00, cache_write: 12.50, cached_input: 1.00, output: 50.00, web_search: 0.01,
+     long_context: {above_tokens: 272000, input: 20.00, cache_write: 25.00, cached_input: 2.00, output: 75.00}}
+  gpt-6-luna:
+    {provider: openai, input: 0.10, cache_write: 0.125, cached_input: 0.01, output: 0.50, web_search: 0.01,
+     long_context: {above_tokens: 272000, input: 0.20, cache_write: 0.25, cached_input: 0.02, output: 0.75}}
+  claude-opus-5-5: {provider: anthropic, input: 4.00, cache_write: 5.00, cached_input: 0.20, output: 20.00, web_search: 0.01}
+  claude-sonnet-5-5: {provider: anthropic, input: 2.00, cache_write: 2.50, cached_input: 0.10, output: 10.00, web_search: 0.01}
+  # Additional models for saved runs and custom selections.
+  claude-opus-5: {provider: anthropic, input: 5.00, cache_write: 6.25, cached_input: 0.50, output: 25.00, web_search: 0.01}
+  claude-opus-4-8: {provider: anthropic, input: 5.00, cache_write: 6.25, cached_input: 0.50, output: 25.00, web_search: 0.01}
+  claude-haiku-5-5:
+    {provider: anthropic, input: 0.10, cache_write: 0.125, cached_input: 0.01, output: 0.50, web_search: 0.01,
+     long_context: {above_tokens: 100000, input: 0.50, cache_write: 0.625, cached_input: 0.05, output: 2.50}}
+
+# One model per provider and cost tier.
+presets:
+  lower:
+    openai: {model: gpt-6-luna, max_output_tokens_at_least: 128000}
+    anthropic: {model: claude-haiku-5-5, max_output_tokens_at_least: 128000}
+  midrange:
+    openai: {model: gpt-6.2-sol}
+    anthropic: {model: claude-sonnet-5-5}
+  higher:
+    openai: {model: gpt-6.2-astra}
+    anthropic: {model: claude-opus-5-5}
+
+# Shared defaults for all model requests.
+model_defaults:
+  provider: openai
+  model: gpt-6.2-sol
+  effort: high
+  max_output_tokens: 32000
+  # Typical estimates use this value. Budget checks use max_output_tokens.
+  typical_output_tokens: 16000
+  web_search: true
+  max_web_searches: 10
+  include_images: true
+  prompt_caching: true      # Anthropic only
+  # OpenAI can retry a refusal once on a model with equal or lower base token rates.
+  # The retry requires its own budget reservation.
+  refusal_fallback: false
+  refusal_fallback_model: gpt-6-sol
+
+# Paper checks run once. Linked checks run per protocol, dataset, or repository.
+# The code reviewer uses the code_check settings below.
+# Checklist summaries count status lines. Generic summaries use the review metadata.
+reviewers:
+  - tag: science
+    label: Rigor
+    description: Are the claims clear and supported by the evidence, study design, and analysis?
+    id_prefix: SCI
+    input: pub
+    prompt: rigor-prompt.txt
+    summary_style: checklist
+  - tag: reproducibility
+    label: Materials and methods
+    description: Could someone repeat the work from the paper alone?
+    id_prefix: REP
+    input: pub
+    prompt: reproducibility-prompt.txt
+    summary_style: checklist
+  - tag: protocol
+    label: Protocols
+    item_label: Protocol
+    description: Could someone follow the protocol(s) at the bench?
+    id_prefix: PRO
+    input: protocol
+    prompt: protocol-prompt.txt
+    summary_style: checklist
+  - tag: code
+    label: Code
+    description: Could someone set up the code and run it to reproduce the analysis?
+    id_prefix: COD
+    input: code
+  - tag: zenodo
+    label: Data
+    description: Could someone find, understand, and reuse the data?
+    id_prefix: ZEN
+    input: zenodo
+    prompt: dataset-prompt.txt
+    summary_style: checklist
+    web_search: false
+    include_images: false
+  - tag: style
+    label: Style
+    description: Are there typos, meaning-changing errors, or departures from house style?
+    id_prefix: STY
+    input: pub
+    prompt: style-prompt.txt
+    summary_style: generic
+
+# Compare at least two materials once a review finishes. The paper counts as one.
+consolidator:
+  label: Inconsistency check
+  prompt: consolidator-prompt.txt
+  # The output allowance includes reasoning tokens.
+  max_output_tokens: 64000
+  typical_output_tokens: 6000
+  web_search: false
+
+# Review reproducibility, then triage the findings.
+code_check:
+  provider: openai
+  model: gpt-6.2-sol
+  effort: high
+  max_output_tokens: 100000
+  typical_output_tokens: 12000  # per pass
+  web_search: true
+  max_web_searches: 15
+  prompt_caching: true
+  refusal_fallback: false
+  triage: true
+
+# The system prompt includes the style guide. The structure prompt holds the transcript.
+drafting:
+  provider: openai
+  model: gpt-6.2-sol
+  effort: high
+  max_output_tokens: 64000
+  typical_output_tokens: 24000
+  web_search: false
+  include_images: true
+  prompt: draft-system-prompt.txt
+  structure_prompt: draft-structure-prompt.txt
+  # The draft and all its edits share a budget.
+  max_cost_usd: 10.0
+  max_model_calls: 30
+
+# Each tool run has its own budget.
+tools:
+  hierarcher:
+    label: Hierarcher
+    description: Helps you organize your pub for its audience, including what belongs in the main text, what's supplemental, and what goes in a separate repository.
+    prompt: hierarcher-prompt.txt
+    effort: high
+    typical_output_tokens: 8000
+    web_search: false
+    include_images: true
+    max_cost_usd: 5.0
+    max_model_calls: 4
+  straightshooter:
+    label: StraightShooter
+    description: Scores how well your pub stays on target for its audience, key takeaways, and desired outcome, and lists where it drifts.
+    prompt: straightshooter-prompt.txt
+    effort: medium
+    max_output_tokens: 16000
+    typical_output_tokens: 3000
+    web_search: false
+    include_images: false
+    max_cost_usd: 2.0
+    max_model_calls: 4
+  peerfinder:
+    label: PeerFinder
+    description: Finds up to five researchers who'd find your pub useful and might give you feedback on it, favoring early-career scientists and people with recent related work.
+    prompt: peerfinder-prompt.txt
+    effort: medium
+    typical_output_tokens: 10000
+    web_search: true
+    max_web_searches: 20
+    include_images: false
+    max_cost_usd: 5.0
+    max_model_calls: 4
+  social_thread:
+    label: SocialWriter
+    description: Drafts a thread about your pub for X or Bluesky, with suggestions for which figures to include.
+    prompt: social-thread-writer-prompt.txt
+    effort: medium
+    max_output_tokens: 16000
+    typical_output_tokens: 6000
+    web_search: false
+    include_images: false
+    max_cost_usd: 2.0
+    max_model_calls: 4
